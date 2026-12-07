@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الخضراء | منصة البيع والشراء المباشر</title>
+    <!-- أيقونة الموقع (Favicon) بخلفية خضراء ورسمة شجرة خضراء -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23064e3b'/%3E%3Ccircle cx='60' cy='60' r='48' fill='%23047857' opacity='0.45'/%3E%3Cpath d='M60 18 L34 54 H47 L28 80 H53 V102 H67 V80 H92 L73 54 H86 Z' fill='%2334d399'/%3E%3Cpath d='M60 18 L47 54 H55 L44 80 H60 Z' fill='%23a7f3d0' opacity='0.6'/%3E%3C/svg%3E">
+    <!-- وسوم مشاركة الرابط (Open Graph) بخلفية خضراء ورسمة الشجرة -->
+    <meta property="og:title" content="متجر الخضراء | منصة البيع والشراء المباشر">
+    <meta property="og:description" content="اعرض منتجاتك أو اشترِ بأمان مع نظام الفواتير الإلكترونية PDF والمحفظة البنكية.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='315' viewBox='0 0 600 315'%3E%3Crect width='600' height='315' fill='%23064e3b'/%3E%3Ccircle cx='300' cy='140' r='110' fill='%23059669' opacity='0.35'/%3E%3Cpath d='M300 45 L235 130 H265 L220 190 H285 V245 H315 V190 H380 L335 130 H365 Z' fill='%2334d399'/%3E%3Ctext x='300' y='285' font-family='sans-serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E%D9%85%D8%AA%D8%AC%D8%B1 %D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A7%D8%A1%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#064e3b">
+    <!-- خطوط عربية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #0f172a;
+            font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .modal-backdrop.active {
+            display: flex;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 min-h-screen flex flex-col">
+
+    <!-- ================= الشريط العلوي (Header) ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-forest-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- شعار المتجر -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetFilters()">
+                <div class="w-11 h-11 rounded-2xl bg-forest-900 text-emerald-300 flex items-center justify-center shadow-md border border-emerald-500/30 shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 8L16 28H24L13 43H28V56H36V43H51L40 28H48L32 8Z" fill="#34d399"/>
+                        <path d="M32 8L24 28H29L22 43H32V8Z" fill="#a7f3d0" opacity="0.65"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-forest-900 leading-none">متجر الخضراء</h1>
+                    <p class="text-[11px] text-slate-500 font-semibold mt-0.5">منصة البيع والشراء المباشر</p>
+                </div>
+            </div>
+
+            <!-- أزرار القائمة الرئيسية -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- زر حساب البائع / المستخدم (إنشاء حساب + تسجيل الدخول) -->
+                <button id="headerAccountBtn" onclick="openAuthModal('register')" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-slate-200 hover:border-forest-800 hover:bg-forest-50 text-slate-800 hover:text-forest-900 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <span>👤</span>
+                    <span id="headerAccountText">حساب البائع</span>
+                </button>
+
+                <!-- زر المحفظة والبطاقة البنكية -->
+                <button onclick="openWalletModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-forest-900 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <span>💳</span>
+                    <span>المحفظة (<span id="headerWalletBalance">0</span> ر.س)</span>
+                </button>
+
+                <!-- زر التنبيهات (يسار زر أضف إعلان) -->
+                <button onclick="openNotificationsModal()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-forest-800 bg-white hover:bg-forest-50 text-forest-900 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <span>🔔</span>
+                    <span>التنبيهات</span>
+                    <span id="notifBadge" class="hidden min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold items-center justify-center">0</span>
+                </button>
+
+                <!-- زر أضف إعلان (+) -->
+                <button onclick="handlePlusClick()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-forest-900/20 transition cursor-pointer">
+                    <span class="text-base leading-none">+</span>
+                    <span>أضف إعلان</span>
+                </button>
+
+                <!-- زر رابط المتجر -->
+                <button onclick="openShareLinkModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-2xl border border-slate-200 hover:border-forest-800 hover:bg-forest-50 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <span>🔗</span>
+                    <span class="hidden sm:inline">الرابط</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= واجهة الترحيب والتبديل السريع ================= -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+        <div class="rounded-3xl bg-gradient-to-l from-forest-950 via-forest-900 to-forest-800 text-white p-5 sm:p-7 shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-bold mb-2">أبيض × أخضر غامق</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold">اعرض منتجاتك، تواصل، وأتمم البيع بكل وضوح</h2>
+                <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">أضف إعلانك عبر (+) أو عاين المنتجات للتواصل أو الشراء وإصدار الفواتير PDF والدفع الإلكتروني.</p>
+            </div>
+
+            <!-- أداة تجربة الأدوار بسهولة -->
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
+                <span class="text-xs font-bold text-emerald-200">وضع المعاينة:</span>
+                <select id="roleSwitcherSelect" onchange="switchDemoRole(this.value)" class="bg-white text-forest-950 font-extrabold text-xs rounded-xl px-3 py-2 outline-none cursor-pointer">
+                    <option value="visitor">زائر</option>
+                    <option value="buyer">مشتري</option>
+                    <option value="seller">بائع</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- شريط البحث والتصنيفات -->
+        <div class="mt-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+                <input type="text" id="searchInput" oninput="handleSearchInput(this.value)" placeholder="ابحث عن منتج أو إعلان..." class="w-full bg-slate-50 border border-slate-200 focus:border-forest-800 focus:bg-white rounded-2xl px-4 py-2.5 text-sm outline-none transition">
+            </div>
+            <div id="categoriesBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+        </div>
+    </section>
+
+    <!-- ================= قائمة الإعلانات ================= -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 flex-1 w-full">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-forest-900">الإعلانات المتاحة</h3>
+            <span id="adsCountLabel" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">0 إعلان</span>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- حالة عدم وجود إعلانات -->
+        <div id="emptyStateBox" class="hidden text-center py-14 px-4 rounded-3xl border-2 border-dashed border-forest-200 bg-forest-50/40">
+            <div class="w-16 h-16 rounded-2xl bg-forest-900 text-emerald-300 flex items-center justify-center mx-auto mb-3 shadow">
+                <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 8L16 28H24L13 43H28V56H36V43H51L40 28H48L32 8Z" fill="#34d399"/>
+                    <path d="M32 8L24 28H29L22 43H32V8Z" fill="#a7f3d0" opacity="0.65"/>
+                </svg>
+            </div>
+            <h4 class="text-lg font-extrabold text-forest-950">لا توجد إعلانات حالياً</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-5">اضغط على زر (+) لإضافة إعلان جديد في المتجر.</p>
+            <button onclick="handlePlusClick()" class="bg-forest-900 hover:bg-forest-800 text-white font-extrabold px-5 py-2.5 rounded-2xl text-sm shadow cursor-pointer">
+                + إضافة إعلان الآن
+            </button>
+        </div>
+    </main>
+
+    <!-- زر الإضافة العائم (+) -->
+    <button onclick="handlePlusClick()" title="إضافة إعلان" class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-forest-900 hover:bg-forest-800 text-white text-3xl font-bold shadow-xl shadow-forest-900/30 flex items-center justify-center transition hover:scale-105 cursor-pointer">
+        +
+    </button>
+
+    <!-- شريط رسالة منبثقة (Toast) -->
+    <div id="toastBar" class="fixed bottom-5 right-5 z-[70] hidden bg-forest-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-500/40 text-xs sm:text-sm font-bold">
+        <span id="toastText"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. نافذة الحساب (إنشاء حساب + تسجيل الدخول)                          -->
+    <!-- ===================================================================== -->
+    <div id="authModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base">حساب البائع / المستخدم</h3>
+                <button onclick="closeModal('authModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5">
+                <!-- تبويبات إنشاء حساب وتسجيل الدخول -->
+                <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl mb-4">
+                    <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-forest-900 text-white cursor-pointer">
+                        إنشاء حساب
+                    </button>
+                    <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 cursor-pointer">
+                        تسجيل الدخول
+                    </button>
+                </div>
+
+                <!-- نموذج إنشاء حساب -->
+                <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">الاسم الكامل</label>
+                        <input type="text" id="regName" required placeholder="مثال: عبدالله محمد" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم الجوال أو البريد الإلكتروني</label>
+                        <input type="text" id="regContact" required placeholder="05xxxxxxxx أو name@mail.com" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">كلمة المرور</label>
+                        <input type="password" id="regPassword" required placeholder="••••••••" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">نوع الحساب</label>
+                        <select id="regRole" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800 bg-white">
+                            <option value="seller">بائع (عرض منتجات واستقبال طلبات)</option>
+                            <option value="buyer">مشتري (تصفح وشراء المنتجات)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-extrabold py-3 rounded-2xl text-sm shadow cursor-pointer">
+                        إنشاء الحساب
+                    </button>
+                </form>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="loginForm" onsubmit="handleLogin(event)" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم الجوال أو البريد الإلكتروني</label>
+                        <input type="text" id="loginContact" required placeholder="أدخل بيانات حسابك المسجل" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">كلمة المرور</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                    </div>
+                    <button type="submit" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-extrabold py-3 rounded-2xl text-sm shadow cursor-pointer">
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <!-- معلومات الحساب الحالي -->
+                <div id="currentSessionBox" class="hidden mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div class="text-xs">
+                        <div class="text-slate-500">الحساب النشط:</div>
+                        <div id="sessionUserLabel" class="font-extrabold text-forest-900"></div>
+                    </div>
+                    <button onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 text-xs font-extrabold cursor-pointer">
+                        تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. نافذة إضافة إعلان جديد (+)                                        -->
+    <!-- ===================================================================== -->
+    <div id="addListingModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-extrabold text-base">إضافة إعلان جديد</h3>
+                <button onclick="closeModal('addListingModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <form id="addListingForm" onsubmit="handlePublishListing(event)" class="p-5 space-y-4 overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">نوع الإعلان</label>
+                    <select id="adType" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white outline-none focus:border-forest-800">
+                        <option value="بيع">بيع</option>
+                        <option value="تبديل">تبديل</option>
+                        <option value="مطلوب">مطلوب</option>
+                        <option value="إلكترونيات">إلكترونيات</option>
+                        <option value="سيارات">سيارات</option>
+                        <option value="أثاث">أثاث</option>
+                        <option value="عقارات">عقارات</option>
+                        <option value="مستلزمات">مستلزمات</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">إضافة العنوان</label>
+                    <input type="text" id="adTitle" required placeholder="اكتب عنوان المنتج أو الإعلان" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">إضافة التفاصيل</label>
+                    <textarea id="adDetails" rows="3" required placeholder="اكتب تفاصيل المنتج وحالته وأي معلومات مهمة..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">إضافة صور المنتج</label>
+                    <input type="file" id="adImagesInput" accept="image/*" multiple onchange="handleImagesUpload(event)" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs bg-slate-50">
+                    <div id="adImagesPreview" class="flex flex-wrap gap-2 mt-2"></div>
+                </div>
+
+                <!-- خيار تفعيل السعر أو عدم تحديد سعر -->
+                <div class="p-3.5 rounded-2xl bg-forest-50 border border-forest-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold text-forest-950">تفعيل السعر للمنتج</div>
+                            <div class="text-[11px] text-slate-600">يمكنك تحديد سعر أو إيقافه ليكون بدون سعر محدد</div>
+                        </div>
+                        <input type="checkbox" id="priceActiveCheckbox" checked onchange="togglePriceField()" class="w-5 h-5 accent-forest-900 cursor-pointer">
+                    </div>
+                    <div id="priceFieldWrapper">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">سعر المنتج (ر.س)</label>
+                        <input type="number" id="adPriceInput" min="1" step="any" placeholder="مثال: 1200" class="w-full border border-slate-200 bg-white rounded-xl px-3.5 py-2 text-sm outline-none focus:border-forest-800">
+                    </div>
+                </div>
+
+                <!-- خيار رقم التواصل (الدردشة إلزامية دائماً) -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="text-xs font-extrabold text-forest-900">💬 زر التواصل عبر الدردشة: مفعل وإلزامي دائماً</div>
+                    <div class="flex items-center justify-between pt-1">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-800">إضافة خيار رقم البائع</div>
+                            <div class="text-[11px] text-slate-500">اختر إظهار زر رقم التواصل يسار الدردشة أو إخفاءه</div>
+                        </div>
+                        <input type="checkbox" id="showPhoneCheckbox" checked onchange="togglePhoneField()" class="w-5 h-5 accent-forest-900 cursor-pointer">
+                    </div>
+                    <div id="phoneFieldWrapper">
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم التواصل</label>
+                        <input type="tel" id="adPhoneInput" placeholder="05xxxxxxxx" class="w-full border border-slate-200 bg-white rounded-xl px-3.5 py-2 text-sm outline-none focus:border-forest-800">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-forest-900 hover:bg-forest-800 text-white font-extrabold py-3 rounded-2xl text-sm shadow cursor-pointer">
+                    نشر الإعلان
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. نافذة معاينة المنتج (الدردشة + رقم البائع + الشراء)              -->
+    <!-- ===================================================================== -->
+    <div id="previewModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h3 id="previewModalTitle" class="font-extrabold text-base">معاينة المنتج</h3>
+                <button onclick="closeModal('previewModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="previewModalBody" class="p-5 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. نافذة الدردشة المباشرة                                             -->
+    <!-- ===================================================================== -->
+    <div id="chatModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 id="chatModalTitle" class="font-extrabold text-sm sm:text-base">التواصل عبر الدردشة</h3>
+                    <p id="chatModalSubtitle" class="text-[11px] text-emerald-200"></p>
+                </div>
+                <button onclick="closeModal('chatModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div id="chatMessagesList" class="flex-1 p-4 overflow-y-auto bg-slate-50 space-y-2.5 min-h-[220px]"></div>
+
+            <form onsubmit="handleSendChat(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+                <input type="text" id="chatMessageInput" required placeholder="اكتب رسالتك هنا..." class="flex-1 border border-slate-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-forest-800">
+                <button type="submit" class="bg-forest-900 hover:bg-forest-800 text-white font-extrabold px-4 py-2 rounded-xl text-sm cursor-pointer">
+                    إرسال
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. نافذة التنبيهات                                                    -->
+    <!-- ===================================================================== -->
+    <div id="notificationsModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[88vh] flex flex-col">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-extrabold text-base">التنبيهات والرسائل</h3>
+                <button onclick="closeModal('notificationsModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="notificationsList" class="p-5 overflow-y-auto space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. نافذة البائع: الموافقة وتحديد السعر والفاتورة والملاحظة وإرسال PDF -->
+    <!-- ===================================================================== -->
+    <div id="sellerOrderModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-extrabold text-base">إدارة طلب الشراء وإصدار الفاتورة</h3>
+                <button onclick="closeModal('sellerOrderModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="sellerOrderBody" class="p-5 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. نافذة المشتري: ملف الفاتورة PDF وزر الموافق وطرق الدفع           -->
+    <!-- ===================================================================== -->
+    <div id="buyerInvoiceModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-extrabold text-base">الفاتورة (PDF) وطرق الدفع</h3>
+                <button onclick="closeModal('buyerInvoiceModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="buyerInvoiceBody" class="p-5 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 8. نافذة محفظة البائع وإضافة البطاقة وتحويل الأموال                -->
+    <!-- ===================================================================== -->
+    <div id="walletModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-forest-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <h3 class="font-extrabold text-base">محفظة البائع والبطاقة</h3>
+                <button onclick="closeModal('walletModal')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="walletBody" class="p-5 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 9. نافذة رابط المتجر والمشاركة                                       -->
+    <!-- ===================================================================== -->
+    <div id="shareLinkModal" class="modal-backdrop">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-forest-900 text-white p-6 text-center relative">
+                <button onclick="closeModal('shareLinkModal')" class="absolute top-4 left-4 w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+                <div class="w-20 h-20 rounded-3xl bg-forest-800 border-2 border-emerald-400/50 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 8L16 28H24L13 43H28V56H36V43H51L40 28H48L32 8Z" fill="#34d399"/>
+                        <path d="M32 8L24 28H29L22 43H32V8Z" fill="#a7f3d0" opacity="0.65"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold">متجر الخضراء</h3>
+                <p class="text-xs text-emerald-200 mt-1">رابط المتجر لفتحه من أي متصفح</p>
+            </div>
+            <div class="p-5 space-y-3">
+                <div class="flex items-center gap-2">
+                    <input type="text" id="shareUrlInput" readonly dir="ltr" class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono">
+                    <button onclick="copyShareUrl()" class="bg-forest-900 text-white font-bold px-4 py-2 rounded-xl text-xs cursor-pointer">نسخ</button>
+                </div>
+                <p class="text-xs text-slate-600 bg-forest-50 p-3 rounded-2xl border border-forest-100 leading-relaxed">
+                    للحصول على رابط عام يفتحه أي شخص من أي متصفح: حمّل ملف <code class="font-mono">index.html</code> وارفعه على <strong dir="ltr">app.netlify.com/drop</strong> أو <strong dir="ltr">tiiny.host</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= البرمجة والتفاعل (JavaScript) ================= -->
+    <script>
+        const CATEGORIES = ['الكل', 'بيع', 'تبديل', 'مطلوب', 'إلكترونيات', 'سيارات', 'أثاث', 'عقارات', 'مستلزمات', 'أخرى'];
+
+        let state = {
+            users: [],
+            currentUserId: null,
+            role: 'visitor',
+            products: [],
+            orders: [],
+            notifications: [],
+            chats: {},
+            wallet: {
+                balance: 0,
+                card: null,
+                transfers: []
+            }
+        };
+
+        let selectedCategory = 'الكل';
+        let searchTerm = '';
+        let tempUploadedImages = [];
+        let activeProduct = null;
+        let activeChatProductId = null;
+        let activeOrderId = null;
+        let selectedPaymentMethod = 'Apple Pay';
+        let openAddAfterAuth = false;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('khadraa_store_final_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = {
+                        ...state,
+                        ...parsed,
+                        wallet: {
+                            balance: 0,
+                            card: null,
+                            transfers: [],
+                            ...(parsed.wallet || {})
+                        }
+                    };
+                }
+            } catch (e) {
+                console.warn('Storage error:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('khadraa_store_final_v1', JSON.stringify(state));
+            } catch (e) {
+                console.warn('Save error:', e);
+            }
+            updateHeaderUI();
+        }
+
+        function showToast(msg) {
+            const bar = document.getElementById('toastBar');
+            const txt = document.getElementById('toastText');
+            txt.textContent = msg;
+            bar.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                bar.classList.add('hidden');
+            }, 2800);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+        }
+
+        function getCurrentUser() {
+            return state.users.find(u => u.id === state.currentUserId) || null;
+        }
+
+        function switchDemoRole(roleVal) {
+            state.role = roleVal;
+            if (roleVal === 'buyer') {
+                state.currentUserId = 'demo_buyer';
+                if (!state.users.some(u => u.id === 'demo_buyer')) {
+                    state.users.push({ id: 'demo_buyer', name: 'حساب مشتري', contact: 'buyer@khadra.app', password: '123', role: 'buyer' });
+                }
+            } else if (roleVal === 'seller') {
+                state.currentUserId = 'demo_seller';
+                if (!state.users.some(u => u.id === 'demo_seller')) {
+                    state.users.push({ id: 'demo_seller', name: 'حساب بائع', contact: 'seller@khadra.app', password: '123', role: 'seller' });
+                }
+            } else {
+                state.currentUserId = null;
+            }
+            saveState();
+            renderProducts();
+            showToast('تم تغيير وضع المعاينة');
+        }
+
+        function updateHeaderUI() {
+            const user = getCurrentUser();
+            document.getElementById('headerAccountText').textContent = user ? user.name : 'حساب البائع';
+            document.getElementById('headerWalletBalance').textContent = Number(state.wallet.balance || 0).toLocaleString('ar-SA');
+            document.getElementById('roleSwitcherSelect').value = state.role || 'visitor';
+
+            const sessionBox = document.getElementById('currentSessionBox');
+            const sessionLabel = document.getElementById('sessionUserLabel');
+            if (user) {
+                sessionBox.classList.remove('hidden');
+                sessionLabel.textContent = `${user.name} (${user.contact})`;
+            } else {
+                sessionBox.classList.add('hidden');
+            }
+
+            const unreadCount = state.notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('notifBadge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        /* ================= التصنيفات والبحث وعرض المنتجات ================= */
+        function renderCategories() {
+            const bar = document.getElementById('categoriesBar');
+            bar.innerHTML = CATEGORIES.map(cat => {
+                const active = selectedCategory === cat;
+                return `<button onclick="selectCategory('${escapeJs(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
+                    active ? 'bg-forest-900 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-forest-50 hover:text-forest-900'
+                }">${escapeHtml(cat)}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearchInput(val) {
+            searchTerm = val.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            selectedCategory = 'الكل';
+            searchTerm = '';
+            document.getElementById('searchInput').value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const empty = document.getElementById('emptyStateBox');
+            const countLabel = document.getElementById('adsCountLabel');
+
+            const filtered = state.products.filter(p => {
+                const matchCat = selectedCategory === 'الكل' || p.type === selectedCategory;
+                const matchSearch = !searchTerm ||
+                    p.title.toLowerCase().includes(searchTerm) ||
+                    p.details.toLowerCase().includes(searchTerm) ||
+                    p.type.toLowerCase().includes(searchTerm);
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} إعلان`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const imgHtml = p.images && p.images.length > 0
+                    ? `<img src="${p.images[0]}" alt="${escapeHtml(p.title)}" class="w-full h-48 object-cover">`
+                    : `<div class="w-full h-48 bg-forest-50 text-forest-900 flex flex-col items-center justify-center text-xs font-bold border-b border-forest-100"><span>🌲</span><span class="mt-1">بدون صورة</span></div>`;
+
+                const priceHtml = p.priceEnabled && p.price
+                    ? `${Number(p.price).toLocaleString('ar-SA')} ر.س`
+                    : 'بدون سعر محدد';
+
+                return `
+                    <article class="bg-white rounded-3xl border border-slate-200 hover:border-forest-700 shadow-sm overflow-hidden flex flex-col justify-between transition">
+                        <div>
+                            ${imgHtml}
+                            <div class="p-4">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-900 border border-forest-200 text-[11px] font-extrabold mb-2">${escapeHtml(p.type)}</span>
+                                <h4 class="text-base font-extrabold text-slate-900 line-clamp-1">${escapeHtml(p.title)}</h4>
+                                <p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(p.details)}</p>
+                                <div class="text-sm font-extrabold text-forest-900 mt-3">${priceHtml}</div>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4">
+                            <button onclick="openProductPreview('${p.id}')" class="w-full py-2.5 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                معاينة المنتج
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* ================= الحساب (إنشاء حساب / تسجيل الدخول) ================= */
+        function openAuthModal(tab = 'register') {
+            switchAuthTab(tab);
+            openModal('authModal');
+        }
+
+        function switchAuthTab(tab) {
+            const regBtn = document.getElementById('tabRegisterBtn');
+            const logBtn = document.getElementById('tabLoginBtn');
+            const regForm = document.getElementById('registerForm');
+            const logForm = document.getElementById('loginForm');
+
+            if (tab === 'register') {
+                regBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-forest-900 text-white cursor-pointer';
+                logBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 cursor-pointer';
+                regForm.classList.remove('hidden');
+                logForm.classList.add('hidden');
+            } else {
+                logBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-forest-900 text-white cursor-pointer';
+                regBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 cursor-pointer';
+                logForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const contact = document.getElementById('regContact').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+
+            if (state.users.some(u => u.contact === contact)) {
+                showToast('هذا الحساب موجود مسبقاً، انتقل لتسجيل الدخول');
+                switchAuthTab('login');
+                return;
+            }
+
+            const newUser = { id: 'usr_' + Date.now(), name, contact, password, role };
+            state.users.push(newUser);
+            state.currentUserId = newUser.id;
+            state.role = role;
+            saveState();
+            closeModal('authModal');
+            showToast('تم إنشاء الحساب بنجاح');
+
+            if (openAddAfterAuth) {
+                openAddAfterAuth = false;
+                openAddListingModal();
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const contact = document.getElementById('loginContact').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const found = state.users.find(u => u.contact === contact && u.password === password);
+            if (!found) {
+                showToast('بيانات الدخول غير صحيحة');
+                return;
+            }
+
+            state.currentUserId = found.id;
+            state.role = found.role || 'seller';
+            saveState();
+            closeModal('authModal');
+            showToast(`أهلاً بك ${found.name}`);
+
+            if (openAddAfterAuth) {
+                openAddAfterAuth = false;
+                openAddListingModal();
+            }
+        }
+
+        function handleLogout() {
+            state.currentUserId = null;
+            state.role = 'visitor';
+            saveState();
+            closeModal('authModal');
+            showToast('تم تسجيل الخروج');
+        }
+
+        /* ================= إضافة إعلان عبر علامة الزائد (+) ================= */
+        function handlePlusClick() {
+            if (!getCurrentUser()) {
+                openAddAfterAuth = true;
+                showToast('أنشئ حساباً أو سجل دخولك أولاً لإضافة إعلان');
+                openAuthModal('register');
+                return;
+            }
+            openAddListingModal();
+        }
+
+        function openAddListingModal() {
+            tempUploadedImages = [];
+            document.getElementById('addListingForm').reset();
+            document.getElementById('adImagesPreview').innerHTML = '';
+            document.getElementById('priceActiveCheckbox').checked = true;
+            document.getElementById('showPhoneCheckbox').checked = true;
+            togglePriceField();
+            togglePhoneField();
+            openModal('addListingModal');
+        }
+
+        function togglePriceField() {
+            const enabled = document.getElementById('priceActiveCheckbox').checked;
+            document.getElementById('priceFieldWrapper').style.display = enabled ? 'block' : 'none';
+        }
+
+        function togglePhoneField() {
+            const enabled = document.getElementById('showPhoneCheckbox').checked;
+            document.getElementById('phoneFieldWrapper').style.display = enabled ? 'block' : 'none';
+        }
+
+        function handleImagesUpload(event) {
+            const files = Array.from(event.target.files || []);
+            tempUploadedImages = [];
+            const preview = document.getElementById('adImagesPreview');
+            preview.innerHTML = '';
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    tempUploadedImages.push(ev.target.result);
+                    const img = document.createElement('img');
+                    img.src = ev.target.result;
+                    img.className = 'w-16 h-16 rounded-xl object-cover border border-slate-200';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handlePublishListing(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const type = document.getElementById('adType').value;
+            const title = document.getElementById('adTitle').value.trim();
+            const details = document.getElementById('adDetails').value.trim();
+            const priceEnabled = document.getElementById('priceActiveCheckbox').checked;
+            const priceVal = Number(document.getElementById('adPriceInput').value);
+            const showPhone = document.getElementById('showPhoneCheckbox').checked;
+            const phoneVal = document.getElementById('adPhoneInput').value.trim();
+
+            if (priceEnabled && (!priceVal || priceVal <= 0)) {
+                showToast('أدخل سعراً صحيحاً أو ألغِ تفعيل السعر');
+                return;
+            }
+
+            const newProduct = {
+                id: 'prd_' + Date.now(),
+                type,
+                title,
+                details,
+                images: [...tempUploadedImages],
+                priceEnabled,
+                price: priceEnabled ? priceVal : null,
+                showPhone,
+                phone: showPhone ? (phoneVal || 'غير مضاف') : null,
+                sellerName: user?.name || 'بائع',
+                createdAt: new Date().toLocaleDateString('ar-SA')
+            };
+
+            state.products.unshift(newProduct);
+            saveState();
+            closeModal('addListingModal');
+            renderProducts();
+            showToast('تم نشر الإعلان بنجاح');
+        }
+
+        /* ================= معاينة المنتج (الدردشة + رقم البائع + الشراء) ================= */
+        function openProductPreview(productId) {
+            const p = state.products.find(item => item.id === productId);
+            if (!p) return;
+            activeProduct = p;
+
+            document.getElementById('previewModalTitle').textContent = p.title;
+
+            const galleryHtml = p.images && p.images.length > 0
+                ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${
+                    p.images.map(src => `<img src="${src}" class="w-full h-48 object-cover rounded-2xl border border-slate-200">`).join('')
+                }</div>`
+                : `<div class="h-40 rounded-2xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-900 font-bold text-sm">لا توجد صور للمنتج</div>`;
+
+            const priceDisplay = p.priceEnabled && p.price
+                ? `${Number(p.price).toLocaleString('ar-SA')} ر.س`
+                : 'بدون سعر محدد';
+
+            // زر التواصل عبر الدردشة إلزامي، ويساره زر رقم البائع (اختياري حسب إعداد البائع)
+            const phoneButtonHtml = p.showPhone
+                ? `<button onclick="showSellerPhone('${escapeJs(p.phone || 'غير مضاف')}')" class="px-4 py-3 rounded-2xl border-2 border-forest-800 text-forest-900 hover:bg-forest-50 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+                       <span>📞</span>
+                       <span>رقم البائع</span>
+                   </button>`
+                : '';
+
+            document.getElementById('previewModalBody').innerHTML = `
+                ${galleryHtml}
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-900 border border-forest-200 text-xs font-extrabold">${escapeHtml(p.type)}</span>
+                    <span class="text-xs text-slate-500">التاريخ: ${escapeHtml(p.createdAt)}</span>
+                </div>
+                <h4 class="text-lg font-extrabold text-slate-900">${escapeHtml(p.title)}</h4>
+                <div class="text-base font-extrabold text-forest-900">السعر: ${priceDisplay}</div>
+                <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">${escapeHtml(p.details)}</p>
+                <div class="text-xs font-bold text-slate-500">البائع: ${escapeHtml(p.sellerName)}</div>
+
+                <!-- أزرار التواصل عبر الدردشة + يساره رقم البائع + زر الشراء -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                    <button onclick="openChat('${p.id}')" class="flex-1 min-w-[150px] py-3 px-4 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                        <span>💬</span>
+                        <span>التواصل عبر الدردشة</span>
+                    </button>
+                    ${phoneButtonHtml}
+                    <button onclick="revealPurchaseConfirm()" class="py-3 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow cursor-pointer">
+                        <span>🛒</span>
+                        <span>شراء</span>
+                    </button>
+                </div>
+
+                <!-- زر التأكيد الذي يظهر عند ضغط المشتري على زر الشراء -->
+                <div id="purchaseConfirmBox" class="hidden p-4 rounded-2xl bg-forest-50 border-2 border-forest-300 space-y-2.5">
+                    <div class="text-xs sm:text-sm font-extrabold text-forest-950">تأكيد إرسال طلب الشراء إلى البائع؟</div>
+                    <button onclick="sendPurchaseRequestToSeller('${p.id}')" class="w-full py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                        تأكيد
+                    </button>
+                </div>
+            `;
+
+            openModal('previewModal');
+        }
+
+        function showSellerPhone(phone) {
+            showToast('رقم البائع: ' + phone);
+        }
+
+        function revealPurchaseConfirm() {
+            const box = document.getElementById('purchaseConfirmBox');
+            if (box) box.classList.remove('hidden');
+        }
+
+        /* ================= الدردشة ================= */
+        function openChat(productId) {
+            const p = state.products.find(item => item.id === productId);
+            if (!p) return;
+            activeChatProductId = productId;
+            document.getElementById('chatModalTitle').textContent = `الدردشة — ${p.title}`;
+            document.getElementById('chatModalSubtitle').textContent = `البائع: ${p.sellerName}`;
+            renderChatList();
+            openModal('chatModal');
+        }
+
+        function renderChatList() {
+            const list = document.getElementById('chatMessagesList');
+            const msgs = state.chats[activeChatProductId] || [];
+            if (msgs.length === 0) {
+                list.innerHTML = `<div class="text-center text-xs text-slate-400 py-10">لا توجد رسائل بعد. ابدأ المحادثة الآن.</div>`;
+                return;
+            }
+            list.innerHTML = msgs.map(m => `
+                <div class="p-3 rounded-2xl max-w-[82%] text-xs sm:text-sm ${
+                    m.senderRole === 'seller'
+                        ? 'bg-white border border-slate-200 text-slate-800 self-end mr-auto'
+                        : 'bg-forest-900 text-white self-start ml-auto'
+                }">
+                    <div class="text-[10px] opacity-75 font-bold mb-0.5">${escapeHtml(m.senderLabel)} • ${escapeHtml(m.time)}</div>
+                    <div>${escapeHtml(m.text)}</div>
+                </div>
+            `).join('');
+            list.scrollTop = list.scrollHeight;
+        }
+
+        function handleSendChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatMessageInput');
+            const text = input.value.trim();
+            if (!text || !activeChatProductId) return;
+
+            const p = state.products.find(item => item.id === activeChatProductId);
+            const senderRole = state.role === 'seller' ? 'seller' : 'buyer';
+            const senderLabel = senderRole === 'seller' ? 'البائع' : 'المشتري';
+
+            if (!state.chats[activeChatProductId]) state.chats[activeChatProductId] = [];
+            state.chats[activeChatProductId].push({
+                senderRole,
+                senderLabel,
+                text,
+                time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            addNotification({
+                title: `وصلتك رسالة من ${senderLabel} بخصوص "${p?.title || 'إعلان'}"`,
+                body: text,
+                type: 'chat',
+                productId: activeChatProductId
+            });
+
+            input.value = '';
+            saveState();
+            renderChatList();
+        }
+
+        /* ================= التنبيهات ودورة الشراء والفوترة PDF والدفع ================= */
+        function addNotification(item) {
+            state.notifications.unshift({
+                id: 'ntf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                read: false,
+                time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
+                ...item
+            });
+        }
+
+        function openNotificationsModal() {
+            state.notifications.forEach(n => { n.read = true; });
+            saveState();
+
+            const container = document.getElementById('notificationsList');
+            if (state.notifications.length === 0) {
+                container.innerHTML = `<div class="text-center text-sm text-slate-400 py-10">لا توجد تنبيهات حالياً.</div>`;
+                openModal('notificationsModal');
+                return;
+            }
+
+            container.innerHTML = state.notifications.map(n => {
+                let actionBtn = '';
+                if (n.type === 'purchase_request') {
+                    actionBtn = `<button onclick="openSellerOrderModal('${n.orderId}')" class="mt-2.5 px-4 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold cursor-pointer">مراجعة الطلب وتحديد السعر</button>`;
+                } else if (n.type === 'invoice_pdf') {
+                    actionBtn = `<button onclick="openBuyerInvoiceModal('${n.orderId}')" class="mt-2.5 px-4 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-extrabold cursor-pointer">فتح ملف الفاتورة (PDF)</button>`;
+                } else if (n.type === 'chat') {
+                    actionBtn = `<button onclick="closeModal('notificationsModal'); openChat('${n.productId}')" class="mt-2.5 px-4 py-2 rounded-xl border border-forest-800 text-forest-900 hover:bg-forest-50 text-xs font-extrabold cursor-pointer">فتح الدردشة</button>`;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <div class="text-xs sm:text-sm font-extrabold text-forest-950">${escapeHtml(n.title)}</div>
+                        <div class="text-xs text-slate-600 mt-1">${escapeHtml(n.body)}</div>
+                        <div class="text-[11px] text-slate-400 mt-1">${escapeHtml(n.time)}</div>
+                        ${actionBtn}
+                    </div>
+                `;
+            }).join('');
+
+            openModal('notificationsModal');
+        }
+
+        function sendPurchaseRequestToSeller(productId) {
+            const p = state.products.find(item => item.id === productId);
+            if (!p) return;
+
+            const orderId = 'ord_' + Date.now();
+            const buyerUser = getCurrentUser();
+
+            state.orders.push({
+                id: orderId,
+                productId: p.id,
+                productTitle: p.title,
+                productType: p.type,
+                sellerName: p.sellerName,
+                buyerName: buyerUser?.name || 'مشتري',
+                suggestedPrice: p.price || '',
+                finalPrice: null,
+                invoiceNumber: 'INV-' + String(Date.now()).slice(-6),
+                date: new Date().toLocaleDateString('ar-SA'),
+                status: 'pending_seller'
+            });
+
+            addNotification({
+                title: `طلب شراء جديد على "${p.title}"`,
+                body: `أكد المشتري رغبته في الشراء. اضغط للموافقة أو الرفض وتحديد السعر.`,
+                type: 'purchase_request',
+                orderId
+            });
+
+            saveState();
+            closeModal('previewModal');
+            showToast('تم إرسال طلب الشراء للبائع في التنبيهات');
+        }
+
+        function openSellerOrderModal(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            activeOrderId = orderId;
+            closeModal('notificationsModal');
+
+            document.getElementById('sellerOrderBody').innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                    <div><strong>السلعة:</strong> ${escapeHtml(order.productTitle)}</div>
+                    <div class="mt-1"><strong>المشتري:</strong> ${escapeHtml(order.buyerName)}</div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="showSellerPriceStep()" class="flex-1 py-2.5 px-4 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                        موافقة
+                    </button>
+                    <button onclick="rejectOrderBySeller('${order.id}')" class="flex-1 py-2.5 px-4 rounded-2xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-extrabold cursor-pointer">
+                        عدم الموافقة
+                    </button>
+                </div>
+
+                <div id="sellerPriceStep" class="hidden space-y-3 pt-2">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">حدد السعر النهائي للسلعة (ر.س)</label>
+                        <input type="number" id="sellerSetPriceInput" min="1" step="any" value="${order.suggestedPrice || ''}" placeholder="أدخل السعر" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-forest-800">
+                    </div>
+                    <button onclick="renderGlobalInvoice('${order.id}')" class="w-full py-2.5 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                        موافق وعرض الفاتورة
+                    </button>
+                </div>
+
+                <div id="sellerInvoicePreviewArea"></div>
+            `;
+
+            openModal('sellerOrderModal');
+        }
+
+        function showSellerPriceStep() {
+            document.getElementById('sellerPriceStep').classList.remove('hidden');
+        }
+
+        function rejectOrderBySeller(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.status = 'rejected';
+            addNotification({
+                title: `لم يوافق البائع على طلب "${order.productTitle}"`,
+                body: 'تم إبلاغك بقرار البائع بعدم الموافقة على الطلب.',
+                type: 'info'
+            });
+            saveState();
+            closeModal('sellerOrderModal');
+            showToast('تم إرسال عدم الموافقة');
+        }
+
+        function renderGlobalInvoice(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            const price = Number(document.getElementById('sellerSetPriceInput').value);
+            if (!price || price <= 0) {
+                showToast('يرجى إدخال سعر صحيح');
+                return;
+            }
+            order.finalPrice = price;
+            saveState();
+
+            document.getElementById('sellerInvoicePreviewArea').innerHTML = `
+                <!-- نموذج فاتورة عالمي -->
+                <div class="border-2 border-forest-900 rounded-2xl p-4 bg-white shadow-sm">
+                    <div class="flex items-start justify-between border-b border-dashed border-slate-300 pb-3 mb-3">
+                        <div>
+                            <div class="text-base font-extrabold text-forest-950">INVOICE / فاتورة بيع</div>
+                            <div class="text-xs text-slate-500">متجر الخضراء — ${escapeHtml(order.sellerName)}</div>
+                        </div>
+                        <div class="text-left text-xs text-slate-600">
+                            <div><strong>رقم الفاتورة:</strong> ${escapeHtml(order.invoiceNumber)}</div>
+                            <div><strong>التاريخ:</strong> ${escapeHtml(order.date)}</div>
+                        </div>
+                    </div>
+
+                    <table class="w-full text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-forest-50 text-forest-950">
+                                <th class="border border-slate-200 p-2 text-right">السلعة</th>
+                                <th class="border border-slate-200 p-2 text-right">النوع</th>
+                                <th class="border border-slate-200 p-2 text-right">الكمية</th>
+                                <th class="border border-slate-200 p-2 text-right">السعر</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-200 p-2 font-bold">${escapeHtml(order.productTitle)}</td>
+                                <td class="border border-slate-200 p-2">${escapeHtml(order.productType)}</td>
+                                <td class="border border-slate-200 p-2">1</td>
+                                <td class="border border-slate-200 p-2 font-extrabold text-forest-900">${price.toLocaleString('ar-SA')} ر.س</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-extrabold text-forest-950">
+                        <span>الإجمالي المستحق</span>
+                        <span>${price.toLocaleString('ar-SA')} ر.س</span>
+                    </div>
+                </div>
+
+                <!-- ملاحظة خارج إطار الفاتورة -->
+                <div class="mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+                    ملاحظة: الفاتورة سوف ترسل للعميل ويجب أن يوافق عليها لتتم عملية البيع.
+                </div>
+
+                <!-- زر الموافق تحت الملاحظة لإرسال رسالة للمشتري بوافق البائع وإرسال الفاتورة PDF -->
+                <button onclick="sendInvoicePdfToBuyer('${order.id}')" class="mt-3 w-full py-3 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+                    موافق
+                </button>
+            `;
+        }
+
+        function createInvoicePdfDataUrl(order) {
+            const lines = [
+                'KHADRA STORE - OFFICIAL INVOICE',
+                `Invoice No: ${order.invoiceNumber}`,
+                `Date: ${order.date}`,
+                `Item: ${order.productTitle}`,
+                `Seller: ${order.sellerName}`,
+                `Buyer: ${order.buyerName}`,
+                `Total Price: ${order.finalPrice} SAR`
+            ];
+            const safeLines = lines.map(l => l.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'));
+            const stream = `BT /F1 12 Tf 50 730 Td 18 TL ${safeLines.map(l => `(${l}) Tj T*`).join(' ')} ET`;
+            const pdfContent =
+                `%PDF-1.4\n` +
+                `1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n` +
+                `2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n` +
+                `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n` +
+                `4 0 obj << /Length ${stream.length} >> stream\n${stream}\nendstream endobj\n` +
+                `5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n` +
+                `xref\n0 6\n0000000000 65535 f \n` +
+                `trailer << /Size 6 /Root 1 0 R >>\nstartxref\n0\n%%EOF`;
+
+            return 'data:application/pdf;charset=utf-8,' + encodeURIComponent(pdfContent);
+        }
+
+        function sendInvoicePdfToBuyer(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.status = 'sent_to_buyer';
+
+            addNotification({
+                title: `وافق البائع وتم إرسال الفاتورة بصيغة PDF لـ "${order.productTitle}"`,
+                body: `السعر المحدد: ${Number(order.finalPrice).toLocaleString('ar-SA')} ر.س. اضغط لفتح ملف الفاتورة PDF والموافقة والدفع.`,
+                type: 'invoice_pdf',
+                orderId: order.id
+            });
+
+            saveState();
+            closeModal('sellerOrderModal');
+            showToast('وافق البائع وتم إرسال الفاتورة PDF للمشتري');
+        }
+
+        function openBuyerInvoiceModal(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            activeOrderId = orderId;
+            closeModal('notificationsModal');
+
+            const pdfUrl = createInvoicePdfDataUrl(order);
+
+            document.getElementById('buyerInvoiceBody').innerHTML = `
+                <!-- ملف الفاتورة PDF -->
+                <div class="border-2 border-forest-900 rounded-2xl p-4 bg-white">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
+                        <div>
+                            <div class="text-xs font-extrabold text-emerald-700 bg-emerald-50 inline-block px-2.5 py-0.5 rounded-full mb-1">ملف PDF جاهز</div>
+                            <div class="text-base font-extrabold text-forest-950">فاتورة — ${escapeHtml(order.productTitle)}</div>
+                        </div>
+                        <a href="${pdfUrl}" download="Invoice-${escapeHtml(order.invoiceNumber)}.pdf" class="px-3 py-2 rounded-xl border border-forest-800 text-forest-900 hover:bg-forest-50 text-xs font-extrabold">
+                            ⬇ تنزيل PDF
+                        </a>
+                    </div>
+                    <div class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                        <div><strong>رقم الفاتورة:</strong> ${escapeHtml(order.invoiceNumber)}</div>
+                        <div><strong>اسم السلعة:</strong> ${escapeHtml(order.productTitle)}</div>
+                        <div><strong>التاريخ:</strong> ${escapeHtml(order.date)}</div>
+                        <div class="text-base font-extrabold text-forest-900 pt-1"><strong>السعر:</strong> ${Number(order.finalPrice).toLocaleString('ar-SA')} ر.س</div>
+                    </div>
+                </div>
+
+                <!-- زر الموافق تحت ملف الـ PDF -->
+                <button onclick="openPaymentOptionsForOrder()" class="w-full py-3 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+                    موافق
+                </button>
+
+                <!-- قائمة طرق الدفع (Apple Pay - البطاقة الائتمانية - PayPal) -->
+                <div id="paymentMethodsBox" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="text-xs sm:text-sm font-extrabold text-forest-950">اختر طريقة الدفع:</div>
+
+                    <div onclick="choosePayMethod('Apple Pay', 'pm_apple')" id="pm_apple" class="p-3 rounded-xl border-2 border-forest-900 bg-forest-50 flex items-center justify-between text-xs sm:text-sm font-extrabold cursor-pointer">
+                        <span>🍎 Apple Pay</span>
+                        <span class="text-forest-900">محدد</span>
+                    </div>
+
+                    <div onclick="choosePayMethod('البطاقة الائتمانية', 'pm_card')" id="pm_card" class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs sm:text-sm font-bold cursor-pointer">
+                        <span>💳 إضافة البطاقة الائتمانية</span>
+                        <span class="text-slate-500">بطاقة</span>
+                    </div>
+
+                    <div id="cardInputsBox" class="hidden space-y-2 p-3 rounded-xl bg-white border border-slate-200">
+                        <input type="text" placeholder="رقم البطاقة الائتمانية" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-forest-800">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" placeholder="MM/YY" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-forest-800">
+                            <input type="text" placeholder="CVV" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-forest-800">
+                        </div>
+                    </div>
+
+                    <div onclick="choosePayMethod('PayPal', 'pm_paypal')" id="pm_paypal" class="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs sm:text-sm font-bold cursor-pointer">
+                        <span>🅿️ PayPal</span>
+                        <span class="text-slate-500">بايبال</span>
+                    </div>
+
+                    <button onclick="confirmBuyerPayment('${order.id}')" class="w-full py-3 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+                        دفع ${Number(order.finalPrice).toLocaleString('ar-SA')} ر.س
+                    </button>
+                </div>
+            `;
+
+            openModal('buyerInvoiceModal');
+        }
+
+        function openPaymentOptionsForOrder() {
+            document.getElementById('paymentMethodsBox').classList.remove('hidden');
+        }
+
+        function choosePayMethod(method, elId) {
+            selectedPaymentMethod = method;
+            ['pm_apple', 'pm_card', 'pm_paypal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (id === elId) {
+                    el.className = 'p-3 rounded-xl border-2 border-forest-900 bg-forest-50 flex items-center justify-between text-xs sm:text-sm font-extrabold cursor-pointer';
+                } else {
+                    el.className = 'p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs sm:text-sm font-bold cursor-pointer';
+                }
+            });
+            const cardBox = document.getElementById('cardInputsBox');
+            if (cardBox) {
+                cardBox.classList.toggle('hidden', elId !== 'pm_card');
+            }
+        }
+
+        function confirmBuyerPayment(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order || order.status === 'paid') return;
+
+            const amount = Number(order.finalPrice || 0);
+            order.status = 'paid';
+            state.wallet.balance = Number(state.wallet.balance || 0) + amount;
+
+            addNotification({
+                title: `تم إيداع ${amount.toLocaleString('ar-SA')} ر.س في محفظة البائع`,
+                body: `تم دفع قيمة "${order.productTitle}" عبر ${selectedPaymentMethod}. يمكنك تحويل المبلغ إلى بطاقتك من المحفظة.`,
+                type: 'payment_done'
+            });
+
+            saveState();
+            closeModal('buyerInvoiceModal');
+            showToast(`تم الدفع عبر ${selectedPaymentMethod} ووصل المبلغ لمحفظة البائع`);
+        }
+
+        /* ================= محفظة البائع وإضافة البطاقة وتحويل الفلوس ================= */
+        function openWalletModal() {
+            const card = state.wallet.card;
+            const cardHtml = card
+                ? `<div class="p-3 rounded-2xl bg-forest-50 border border-forest-200 text-xs font-bold text-forest-950">
+                       البطاقة المضافة: ${escapeHtml(card.holder)} •••• ${escapeHtml(card.last4)} (${escapeHtml(card.bank)})
+                   </div>`
+                : `<div class="text-xs text-slate-500">لم تقم بإضافة بطاقتك بعد.</div>`;
+
+            document.getElementById('walletBody').innerHTML = `
+                <div class="p-4 rounded-2xl bg-forest-900 text-white">
+                    <div class="text-xs text-emerald-200">رصيد محفظة البائع</div>
+                    <div class="text-2xl font-extrabold mt-1">${Number(state.wallet.balance || 0).toLocaleString('ar-SA')} ر.س</div>
+                </div>
+
+                ${cardHtml}
+
+                <form onsubmit="saveWalletCard(event)" class="space-y-2.5 pt-2 border-t border-slate-100">
+                    <div class="text-xs sm:text-sm font-extrabold text-forest-950">إضافة بطاقة البائع</div>
+                    <input type="text" id="walletCardHolder" required value="${card ? escapeHtml(card.holder) : ''}" placeholder="اسم حامل البطاقة" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm outline-none focus:border-forest-800">
+                    <input type="text" id="walletCardBank" required value="${card ? escapeHtml(card.bank) : ''}" placeholder="اسم البنك" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm outline-none focus:border-forest-800">
+                    <input type="text" id="walletCardNumber" required maxlength="19" placeholder="رقم البطاقة" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm outline-none focus:border-forest-800">
+                    <button type="submit" class="w-full py-2.5 rounded-2xl border-2 border-forest-900 text-forest-900 hover:bg-forest-50 text-xs sm:text-sm font-extrabold cursor-pointer">
+                        حفظ البطاقة
+                    </button>
+                </form>
+
+                <div class="space-y-2.5 pt-3 border-t border-slate-100">
+                    <div class="text-xs sm:text-sm font-extrabold text-forest-950">تحويل الفلوس إلى البطاقة</div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="transferAmountInput" min="1" step="any" placeholder="المبلغ (ر.س)" class="flex-1 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm outline-none focus:border-forest-800">
+                        <button onclick="transferBalanceToCard()" class="px-4 py-2 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                            تحويل إلى البطاقة
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            openModal('walletModal');
+        }
+
+        function saveWalletCard(e) {
+            e.preventDefault();
+            const holder = document.getElementById('walletCardHolder').value.trim();
+            const bank = document.getElementById('walletCardBank').value.trim();
+            const numClean = document.getElementById('walletCardNumber').value.replace(/\s+/g, '');
+
+            if (numClean.length < 4) {
+                showToast('أدخل رقم بطاقة صحيح');
+                return;
+            }
+
+            state.wallet.card = {
+                holder,
+                bank,
+                last4: numClean.slice(-4)
+            };
+            saveState();
+            openWalletModal();
+            showToast('تم حفظ بطاقتك بنجاح');
+        }
+
+        function transferBalanceToCard() {
+            if (!state.wallet.card) {
+                showToast('أضف بطاقتك أولاً لتحويل الفلوس إليها');
+                return;
+            }
+            const amt = Number(document.getElementById('transferAmountInput').value);
+            if (!amt || amt <= 0 || amt > state.wallet.balance) {
+                showToast('أدخل مبلغاً صحيحاً لا يتجاوز الرصيد المتاح');
+                return;
+            }
+
+            state.wallet.balance = Number(state.wallet.balance) - amt;
+            state.wallet.transfers.push({
+                amount: amt,
+                cardLast4: state.wallet.card.last4,
+                date: new Date().toLocaleDateString('ar-SA')
+            });
+            saveState();
+            openWalletModal();
+            showToast(`تم تحويل ${amt.toLocaleString('ar-SA')} ر.س إلى البطاقة •••• ${state.wallet.card.last4}`);
+        }
+
+        /* ================= رابط المتجر ================= */
+        function openShareLinkModal() {
+            document.getElementById('shareUrlInput').value = window.location.href;
+            openModal('shareLinkModal');
+        }
+
+        function copyShareUrl() {
+            const inp = document.getElementById('shareUrlInput');
+            inp.select();
+            document.execCommand('copy');
+            showToast('تم نسخ رابط المتجر');
+        }
+
+        /* ================= أدوات مساعدة وتشغيل أولي ================= */
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeJs(str) {
+            return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateHeaderUI();
+            renderCategories();
+            renderProducts();
+        });
+    </script>
+</body>
+</html>
